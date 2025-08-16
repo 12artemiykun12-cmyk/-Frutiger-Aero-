@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Frutiger Aero — Інтерактивний довідник</title>
+  <meta name="description" content="Що таке Frutiger Aero — пояснення українською з прикладами, кольорами та міні-квізом">
+  <style>
+    /* ---------------------------------------------
+       Frutiger Aero — CSS-стилізація (глянцевий, плавний)
+       --------------------------------------------- */
+    :root{
+      --bg:#0f1724; /* темний фон, щоб підкреслити підсвітки */
+      --card:#0f1724aa;
+      --glass: rgba(255,255,255,0.06);
+      --accent: linear-gradient(135deg,#4fd1c5 0%, #3b82f6 50%, #7c3aed 100%);
+      --muted:#94a3b8;
+      --glass-border: rgba(255,255,255,0.08);
+      --glass-highlight: rgba(255,255,255,0.12);
+      --radius:16px;
+      --gap:18px;
+      --mono: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:var(--mono);background:radial-gradient(1200px 600px at 10% 10%, rgba(59,130,246,0.08), transparent 10%),
+      radial-gradient(900px 400px at 90% 90%, rgba(124,58,237,0.06), transparent 10%), #071029; color:#e6eef8}
+
+    /* page layout */
+    .wrap{max-width:1080px;margin:36px auto;padding:28px}
+
+    header{display:flex;align-items:center;gap:20px}
+    .logo{display:flex;flex-direction:column;gap:6px}
+    .brand{font-weight:700;font-size:20px;letter-spacing:0.4px}
+    .tag{font-size:13px;color:var(--muted)}
+
+    /* glass card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);backdrop-filter: blur(8px);padding:18px;border-radius:var(--radius);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:12px;background:transparent;border:1px solid transparent;
+      cursor:pointer;font-weight:600}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-accent{background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;border:1px solid rgba(255,255,255,0.04)}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:22px}
+
+    /* left column: content */
+    .content h2{margin-top:0}
+    .section{margin-bottom:16px}
+    .kv{font-size:14px;color:var(--muted);line-height:1.6}
+
+    /* right column: aside */
+    aside .palette{display:flex;gap:10px;flex-wrap:wrap}
+    .swatch{width:60px;height:60px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;font-size:11px}
+
+    /* gallery box */
+    .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .sample{padding:12px;border-radius:12px;border:1px solid var(--glass-border);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+
+    /* quiz */
+    .quiz{display:flex;flex-direction:column;gap:10px}
+    .q{background:var(--glass);padding:12px;border-radius:10px}
+    .options{display:flex;flex-direction:column;gap:8px}
+    .option{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+    .option:hover{transform:translateX(6px)}
+    .correct{border-color:rgba(34,197,94,0.5);box-shadow:0 8px 20px rgba(34,197,94,0.06)}
+    .wrong{border-color:rgba(239,68,68,0.45);box-shadow:0 8px 20px rgba(239,68,68,0.06)}
+
+    footer{margin-top:24px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){main{grid-template-columns:1fr} aside{order:-1}}
+
+    /* small utility */
+    pre{white-space:pre-wrap;font-size:13px;color:#cfe9ff}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="brand">Frutiger Aero — інтерактивний довідник</div>
+        <div class="tag">Естетика інтерфейсного дизайну: шрифт Frutiger + "Aero" інтерфейси</div>
+      </div>
+      <nav style="margin-left:auto">
+        <button class="btn btn-accent" data-nav="what">Що це?</button>
+        <button class="btn" data-nav="features">Риси</button>
+        <button class="btn" data-nav="history">Історія</button>
+        <button class="btn" data-nav="colors">Кольори</button>
+        <button class="btn" data-nav="quiz">Квіз</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card content" id="mainContent" tabindex="0">
+        <h2 id="what">Що таке <em>Frutiger Aero</em>?</h2>
+        <p class="kv">Frutiger Aero — не офіційна назва з академічних підручників, а радше опис естетики, яка поєднує читабельний шрифт <strong>Frutiger</strong> (або схожі сans-serif), і візуальні ознаки "Aero" — глянцеві панелі, плавні градієнти, відблиски й напівпрозорі стекла. Ця естетика була поширена в інтерфейсах кінця 2000-х — початку 2010-х років.</p>
+
+        <div class="section">
+          <h3 id="features">Характерні риси</h3>
+          <ul class="kv">
+            <li>Глянцеві кнопки з відблисками і м'якими тінями.</li>
+            <li>Плавні градієнти, часто холодні сині та бірюзові відтінки.</li>
+            <li>Прозорі або напівпрозорі панелі (glassmorphism-передтеча).</li>
+            <li>Чіткі санс-серіфні шрифти (Frutiger, Segoe UI, Roboto).</li>
+            <li>Іконки із натяком на об'єм і рефлекси.</li>
+          </ul>
+        </div>
+
+        <div class="section">
+          <h3 id="history">Коротка історія</h3>
+          <p class="kv">Початок популярності припадає на епоху Windows Vista і ранніх версій Windows 7, коли корпорації та дизайн-агенції акцентували увагу на вигляді інтерфейсів "нового покоління" — з блиском та об'ємом. Пізніше, у 2010-х, тренд змістився у бік плаского (flat) дизайну, але Frutiger Aero лишився у цифровій ностальгії та у темах/туторіалах дизайнерів.</p>
+        </div>
+
+        <div class="section">
+          <h3 id="colors">Кольори та шрифти</h3>
+          <p class="kv">Палітра зазвичай спирається на холодні, насичені кольори: синій, бірюзовий, фіолетовий. Шрифт Frutiger — геометричний санс-серіф, який забезпечує чудову читабельність як у заголовках, так і в інтерфейсних елементах.</p>
+        </div>
+
+        <div class="section">
+          <h3 id="examples">Приклади</h3>
+          <p class="kv">Зразки інтерфейсів: Windows Vista/Aero, деякі програми Microsoft 2007–2010 років, тематичні сайти з ефектами глянцю та відблисків. У мобільних інтерфейсах цього стилю було менше, але іконки та заставки часто мали подібні ознаки.</p>
+        </div>
+
+        <div class="section" id="demo">
+          <h3>Живий демо-блок (натисни кнопку):</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <button class="btn" id="toggleCard">Показати/сховати картку</button>
+            <button class="btn btn-accent" id="fancy">Створити глянець</button>
+            <div class="muted">Пробуй інтерпретувати стиль у реальному часі</div>
+          </div>
+          <div id="demoArea" style="margin-top:12px"></div>
+        </div>
+
+        <div class="section">
+          <h3 id="quiz">Міні-квіз: перевір знання</h3>
+          <div class="quiz" id="quizBox">
+            <!-- питання буде згенероване JS -->
+          </div>
+        </div>
+
+        <footer class="muted">Цей довідник створено для навчальних і демонстраційних цілей. Текст — українською мовою.</footer>
+      </section>
+
+      <aside class="card" aria-label="Бічна панель з палітрою">
+        <h3>Палітра Frutiger Aero</h3>
+        <div class="palette" aria-hidden="false">
+          <div class="swatch" style="background:linear-gradient(180deg,#3b82f6,#60a5fa)">#3B82F6</div>
+          <div class="swatch" style="background:linear-gradient(180deg,#06b6d4,#4fd1c5)">#06B6D4</div>
+          <div class="swatch" style="background:linear-gradient(180deg,#7c3aed,#a78bfa)">#7C3AED</div>
+          <div class="swatch" style="background:linear-gradient(180deg,#10b981,#34d399)">#10B981</div>
+        </div>
+
+        <h4 style="margin-top:16px">Зразки компонентів</h4>
+        <div class="gallery">
+          <div class="sample">
+            <strong>Кнопка</strong>
+            <div style="margin-top:8px">
+              <button class="btn" style="padding:10px 18px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06)">Натисни</button>
+            </div>
+          </div>
+          <div class="sample">
+            <strong>Картка</strong>
+            <div style="margin-top:8px">
+              <div style="padding:10px;border-radius:8px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.05)">Приклад опису...</div>
+            </div>
+          </div>
+          <div class="sample">
+            <strong>Іконка</strong>
+            <div style="margin-top:8px">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="4" fill="url(#g1)" stroke="rgba(255,255,255,0.06)"/>
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#60a5fa"/>
+                    <stop offset="1" stop-color="#7c3aed"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <div class="sample">
+            <strong>Текст</strong>
+            <div style="margin-top:8px" class="muted">Frutiger / Segoe UI — чисті та читабельні шрифти</div>
+          </div>
+        </div>
+
+        <h4 style="margin-top:14px">Швидкі факти</h4>
+        <ul class="kv">
+          <li>Неофіційний стиль, часто ностальгічний.</li>
+          <li>Поєднує читабельність та декоративні ефекти.</li>
+          <li>Ідеально підходить для «лайтових» промо-інтерфейсів.</li>
+        </ul>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // --------------------------- Контент і логіка ---------------------------
+    const sections = {
+      what: document.getElementById('what'),
+      features: document.getElementById('features'),
+      history: document.getElementById('history'),
+      colors: document.getElementById('colors'),
+      quiz: document.getElementById('quiz')
+    };
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-nav');
+        const el = document.getElementById(id);
+        if(el){
+          el.scrollIntoView({behavior:'smooth',block:'start'});
+          el.focus({preventScroll:true});
+        }
+      })
+    });
+
+    // Демо: додати/приховати картку
+    const demoArea = document.getElementById('demoArea');
+    const toggleCard = document.getElementById('toggleCard');
+    toggleCard.addEventListener('click', () => {
+      if(demoArea.innerHTML.trim() === ''){
+        demoArea.innerHTML = `\n          <div class="card" style="margin-top:12px;display:inline-block;max-width:420px">
+            <div style="display:flex;align-items:center;gap:12px">
+              <div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#60a5fa,#7c3aed);box-shadow:0 8px 24px rgba(59,130,246,0.12)"></div>
+              <div>
+                <div style="font-weight:700">Футуристичний блок</div>
+                <div class="muted" style="font-size:13px">Приклад картки в стилі Frutiger Aero</div>
+              </div>
+            </div>
+          </div>`;
+      } else { demoArea.innerHTML = ''; }
+    });
+
+    // Демо: створити ефект глянцю
+    document.getElementById('fancy').addEventListener('click', ()=>{
+      const el = document.createElement('div');
+      el.className = 'card';
+      el.style.marginTop = '12px';
+      el.innerHTML = `<div style="padding:16px;border-radius:12px;">
+        <div style="font-weight:800;font-size:16px">Глянцевий банер</div>
+        <div class="muted" style="margin-top:6px">Цей банер показує як можна поєднати градієнт, тінь та прозорість.</div>
+      </div>`;
+      demoArea.appendChild(el);
+      // ефект: стимулюємо невеличку анімацію
+      el.animate([{transform:'translateY(8px)',opacity:0},{transform:'translateY(0)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    });
+
+    // --------------------------- Квіз ---------------------------
+    const quizData = [
+      {
+        q: 'Який шрифт найчастіше асоціюють з Frutiger Aero?',
+        opts: ['Times New Roman','Frutiger','Courier New','Papyrus'],
+        a: 1
+      },
+      {
+        q: 'Яка риса НЕхарактерна для Frutiger Aero?',
+        opts: ['Глянцеві відблиски','Плавні градієнти','Плоский монохромний вигляд','Напівпрозорі панелі'],
+        a: 2
+      },
+      {
+        q: 'Період, коли стиль був найбільш популярний?',
+        opts: ['1990-1995','2006-2012','2018-2022','1980-1985'],
+        a: 1
+      }
+    ];
+
+    function renderQuiz(){
+      const box = document.getElementById('quizBox');
+      box.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const qEl = document.createElement('div'); qEl.className='q';
+        const qh = document.createElement('div'); qh.innerHTML = `<strong>Питання ${idx+1}:</strong> ${item.q}`;
+        qEl.appendChild(qh);
+        const opts = document.createElement('div'); opts.className='options';
+        item.opts.forEach((opt, oi)=>{
+          const o = document.createElement('button');
+          o.className='option'; o.textContent = opt;
+          o.addEventListener('click', ()=>{
+            document.querySelectorAll('.option').forEach(el=>el.setAttribute('disabled','true'));
+            if(oi === item.a){
+              o.classList.add('correct'); o.textContent = '✅ ' + o.textContent;
+            } else { o.classList.add('wrong'); o.textContent = '❌ ' + o.textContent; 
+              // підсвітимо правильну
+              setTimeout(()=>{
+                const correctBtn = Array.from(opts.children)[item.a];
+                if(correctBtn) correctBtn.classList.add('correct');
+              },120);
+            }
+          });
+          opts.appendChild(o);
+        });
+        qEl.appendChild(opts);
+        box.appendChild(qEl);
+      });
+
+      // додати кнопку перезапуску
+      const reset = document.createElement('button');
+      reset.className='btn'; reset.style.marginTop='8px'; reset.textContent='Скинути відповіді';
+      reset.addEventListener('click', ()=>renderQuiz());
+      box.appendChild(reset);
+    }
+
+    renderQuiz();
+
+    // Доступність: клавіші швидкої навігації
+    document.addEventListener('keydown', (e)=>{
+      if(e.altKey && e.key === '1') document.getElementById('what').scrollIntoView({behavior:'smooth'});
+      if(e.altKey && e.key === '2') document.getElementById('features').scrollIntoView({behavior:'smooth'});
+      if(e.altKey && e.key === '3') document.getElementById('history').scrollIntoView({behavior:'smooth'});
+    });
+
+    // Невеликий скрипт для демонстрації "натяку на glassmorphism" у стилі Frutiger Aero
+    (function createAccent(){
+      const root = document.documentElement;
+      // міняємо трохи фон-акцент кожні 6 секунд, для динаміки
+      const accents = [ ['#60a5fa','#7c3aed'], ['#4fd1c5','#3b82f6'], ['#10b981','#06b6d4'] ];
+      let i=0;
+      setInterval(()=>{
+        const a = accents[i % accents.length];
+        root.style.setProperty('--accent', `linear-gradient(135deg, ${a[0]} 0%, ${a[1]} 100%)`);
+        i++;
+      },6000);
+    })();
+
+  </script>
+</body>
+</html>
+
